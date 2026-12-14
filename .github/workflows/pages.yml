@@ -30,6 +30,7 @@ jobs:
           fi
           test -f site/images/map.webp
           test -f site/admin.html
+          if [ -f campus603.mp4 ]; then cp campus603.mp4 site/; fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
