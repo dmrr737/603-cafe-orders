@@ -3970,7 +3970,7 @@ function draw(){
  $('list').innerHTML=[...new Set(state.items.map(p=>p.category))].map(cat=>`<h3>${esc(cat)}</h3><div class="grid">${state.items.filter(p=>p.category===cat).map(p=>{
  let onsite=p.description==="現場販售"&&!p.preorder_enabled&&!p.event_order_enabled
  let off=p.sold_out||p.remaining_stock===0
- return `<article><img loading="lazy" src="${esc(p.image_url)}" alt="${esc(p.name)}"><b>${esc(p.name)}</b><span>NT$${p.price} ／ ${esc(p.unit)}</span><small>${esc(p.id==="P09"?"商品示意圖":p.id==="P05"?"款式示意，單個販售":"")} ${off?'售完':p.remaining_stock==null?'現場限定':'剩餘 '+p.remaining_stock}</small><button data-id="${p.id}" data-op="1" ${limit(p)?'':'disabled'}>${off?'售完':limit(p)?'加入購物車':!p.is_active?'暫停販售':onsite?'現場販售':cat==='現場限定商品'?'限活動當日':'暫未開放'}</button></article>`
+ return `<article><img loading="lazy" src="${esc(p.image_url + (["P02","P05","P09"].includes(p.id)?"?v=plated2":""))}" alt="${esc(p.name)}"><b>${esc(p.name)}</b><span>NT$${p.price} ／ ${esc(p.unit)}</span><small>${esc(p.id==="P09"?"商品示意圖":p.id==="P05"?"款式示意，單個販售":"")} ${off?'售完':p.remaining_stock==null?'現場限定':'剩餘 '+p.remaining_stock}</small><button data-id="${p.id}" data-op="1" ${limit(p)?'':'disabled'}>${off?'售完':limit(p)?'加入購物車':!p.is_active?'暫停販售':onsite?'現場販售':cat==='現場限定商品'?'限活動當日':'暫未開放'}</button></article>`
  }).join('')}</div>`).join('')
  render()
 }
