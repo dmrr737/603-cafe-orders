@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>603 Café ｜ 中崙國小園遊會</title><link rel="stylesheet" href="style.css">
+<body>
+<header><a href="#home" class="brand">603 Café</a><a href="#menu">菜單</a><a href="#route">怎麼走</a><button id="open">購物車 <b id="count">0</b></button></header>
+<main id="home"><section class="hero"><div><small>中崙國小　／　六年三班</small>
+<h1>603 <i>Café</i></h1><h3>2026.12.19　SAT.　09:40–11:00</h3>
+<p>北棟四樓　603 教室　・　現場付款</p>
+<a class="btn" href="#menu">瀏覽菜單　↓</a>　<a href="#route">位置導覽 ↗</a>
+<p>預購截止　12/18 20:00</p></div><div id="art"></div></section>
+<div id="intro" hidden><div id="scene"></div><button id="skip">跳過開場 ↗</button></div>
+<section id="menu"><small>01　 /　 MENU</small><h2>園遊會菜單</h2><p id="phase" role="status">讀取庫存中…</p><p id="notice"></p><div id="list"></div></section>
+<section id="route"><small>02　 /　 LOCATION</small><h2>北棟四樓</h2>
+<div class="route"><div><p>從學校大門進入，正對北棟。</p><p>1F　健康中心旁的中央樓梯</p><p>2F　經 402 樓梯</p><p>3F　經 502 樓梯</p><p>4F　抵達 602 樓梯口</p>
+<div class="plan">自然教室（2）<b>603 教室</b>602 樓梯</div><p>四樓位置示意・不按比例</p></div>
+<a href="images/map.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/map.webp" alt="中崙國小校園配置圖">放大校園配置圖 ↗</a></div></section>
+<footer>603 Café　·　2026.12.19　　<a href="admin.html">管理登入</a></footer></main>
+<dialog id="cart"><form method="dialog"><button class="light">繼續選購 ×</button></form><h2>購物車</h2><div id="basket"></div><h3 id="sum"></h3>
+<form id="checkout"><label>取餐稱呼（請用暱稱）<input id="buyer" required maxlength="20" autocomplete="off"></label><label>12/19 取餐時段<select id="slots" required></select></label>
+<p>現場付款・北棟四樓 603 教室<br>稱呼只供核對訂單，請勿填寫電話或地址。</p><button id="send">確認訂單</button></form><p role="alert" id="error"></p></dialog>
+<dialog id="ticket"><form method="dialog"><button class="light">關閉 ×</button></form><div id="paper"></div><button id="copy">複製私人取餐連結</button> <button id="reload" class="light">更新狀態</button></dialog>
+<script type="module" src="shop.js"></script></body></html>
