@@ -2,9 +2,9 @@ import {$,api,esc,lines,slot} from './common.js'
 let jwt,data,busy=false,retry
 const check=(name,title,value,disabled=false)=>`<label><input type="checkbox" name="${name}" ${value?'checked':''} ${disabled?'disabled':''}>${title}</label> `
 const num=(name,title,value,max)=>`<label>${title}<input type="number" min="0" max="${max}" name="${name}" value="${value??''}"></label>`
-const filtered=()=>data.orders.filter(o=>(!$('filter').value||$('filter').value===(o.pickup_slot||'現場'))&&(o.customer_name.includes($('search').value)||String(o.order_number).includes($('search').value)))
+const filtered=()=>data.orders.filter(o=>(!$('filter').value||$('filter').value===(o.pickup_slot||'現場'))&&((o.contact_phone||'').includes($('search').value.replace(/[ ()-]/g,''))&&/[0-9]/.test($('search').value)||o.customer_name.includes($('search').value)||String(o.order_number).includes($('search').value)))
 function orders(){
- $('orders').innerHTML=filtered().map(o=>`<div class="row"><b>#${o.order_number}　${esc(o.customer_name)}　${slot(o.pickup_slot)}</b><br>${lines(o)}<p>NT$${o.total_amount} ・ ${o.payment_status} ・ ${o.order_status}</p>
+ $('orders').innerHTML=filtered().map(o=>`<div class="row"><b>#${o.order_number}　${esc(o.customer_name)}　${slot(o.pickup_slot)}</b>${o.contact_phone?`<details><summary>聯絡電話 ··· ${esc(o.contact_phone.slice(-3))}</summary><a href="tel:${esc(o.contact_phone)}">${esc(o.contact_phone)}</a></details>`:''}<br>${lines(o)}<p>NT$${o.total_amount} ・ ${o.payment_status} ・ ${o.order_status}</p>
  ${o.order_status==='待取餐'?`<button data-id="${o.id}" data-act="${o.payment_status==='已付款'?'pickup':'pay'}">${o.payment_status==='已付款'?'確認取餐':'確認收款'}</button> <button class="light" data-id="${o.id}" data-act="cancel">取消訂單</button>`:''}</div>`).join('')||'<p>沒有符合的訂單</p>'
 }
 $('search').oninput=$('filter').onchange=orders
@@ -62,7 +62,7 @@ $('options').onsubmit=e=>{
  e.preventDefault();let f=new FormData(e.target)
  run(()=>update('settings',{enabled:f.has('enabled'),announcement:f.get('announcement'),slots:Object.fromEntries(data.capacity.map(c=>[c.slot,f.get(c.slot)]))}))
 }
-$('purge').onclick=()=>{if(prompt('無法復原，請先匯出全部訂單。輸入「清除」確認')==='清除')run(()=>update('purge'))}
+$('purge').onclick=()=>{if(prompt('稱呼、電話及私人連結將永久清除。CSV 不含電話。輸入「清除」確認')==='清除')run(()=>update('purge'))}
 $('csv').onclick=()=>{
  let rows=[['單號','稱呼','時段','商品','總額','付款','取餐'],...filtered().map(o=>[o.order_number,o.customer_name,o.pickup_slot||'現場',o.items.map(i=>i.name+' × '+i.qty).join('、'),o.total_amount,o.payment_status,o.order_status])]
  let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/^\s*[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n')

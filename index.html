@@ -15,7 +15,7 @@
 <a href="images/map.webp" target="_blank" rel="noopener"><img loading="lazy" src="images/map.webp" alt="中崙國小校園配置圖">放大校園配置圖 ↗</a></div></section>
 <footer>603 Café　·　2026.12.19　　<a href="admin.html">管理登入</a></footer></main>
 <dialog id="cart"><form method="dialog"><button class="light">繼續選購 ×</button></form><h2>購物車</h2><div id="basket"></div><h3 id="sum"></h3>
-<form id="checkout"><label>取餐稱呼（請用暱稱）<input id="buyer" required maxlength="20" autocomplete="off"></label><label>12/19 取餐時段<select id="slots" required></select></label>
-<p>現場付款・北棟四樓 603 教室<br>稱呼只供核對訂單，請勿填寫電話或地址。</p><button id="send">確認訂單</button></form><p role="alert" id="error"></p></dialog>
+<form id="checkout"><label>取餐稱呼（請用暱稱）<input id="buyer" required maxlength="20" autocomplete="off"></label><label>聯絡電話（必填）<input id="phone" type="tel" required autocomplete="tel" inputmode="tel" maxlength="24" placeholder="手機或含區碼的市話" aria-describedby="usage"></label><label>12/19 取餐時段<select id="slots" required></select></label>
+<p>現場付款・北棟四樓 603 教室<br><span id="usage">稱呼與電話僅供 603 班核對訂單與取餐聯繫。請填本人或經同意的家長電話。活動後由管理員清除。</span></p><button id="send">確認訂單</button></form><p role="alert" id="error"></p></dialog>
 <dialog id="ticket"><form method="dialog"><button class="light">關閉 ×</button></form><div id="paper"></div><button id="copy">複製私人取餐連結</button> <button id="reload" class="light">更新狀態</button></dialog>
-<script type="module" src="shop.js?v=hall3"></script></body></html>
+<script type="module" src="shop.js?v=phone1"></script></body></html>

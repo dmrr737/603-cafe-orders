@@ -4006,16 +4006,22 @@ $('reload').onclick=lookup
 $('checkout').onsubmit=async e=>{
  e.preventDefault();if(busy)return
  let a=pending||{buyer:$('buyer').value.trim(),slot_id:$('slots').value,items:Object.entries(cart).map(([id,qty])=>({id,qty})),request_id:crypto.randomUUID(),token:crypto.randomUUID()}
+ const phone=$('phone').value.normalize('NFKC').replace(/[ ()-]/g,'').replace(/^\+886/,'0')
+ if(!/^0(9[0-9]{8}|[2-8][0-9]{7,8})$/.test(phone)){
+  $('phone').focus()
+  $('error').textContent='請輸入 10 碼手機或含區碼的市話（9 至 10 碼）'
+  return
+ }
  if(!a.buyer)return $('error').textContent='請填寫稱呼'
- if(!confirm(a.buyer+' ／ '+slot(a.slot_id)+'\n'+a.items.map(x=>product(x.id).name+' × '+x.qty).join('\n')+'\n現場付款 NT$'+a.items.reduce((s,x)=>s+product(x.id).price*x.qty,0)+'，確定送出？'))return
+ if(!confirm(a.buyer+' ／ 電話末三碼 '+phone.slice(-3)+' ／ '+slot(a.slot_id)+'\n'+a.items.map(x=>product(x.id).name+' × '+x.qty).join('\n')+'\n現場付款 NT$'+a.items.reduce((s,x)=>s+product(x.id).price*x.qty,0)+'，確定送出？'))return
  busy=true;render();$('error').textContent=''
  try{
  pending=a;sessionStorage.pending=JSON.stringify(a)
- let o=await api('order',a)
+ let o=await api('order',{...a,phone})
  pending=null;delete sessionStorage.pending;cart={};$('cart').close();$('checkout').reset()
  history.replaceState(null,'','#ticket='+a.token);show(o)
  }catch(e){
- if(/庫存|時段|接單|稱呼|數量|太頻繁|限 30/.test(e.message)){pending=null;delete sessionStorage.pending}
+ if(/電話|手機|庫存|時段|接單|稱呼|數量|太頻繁|限 30/.test(e.message)){pending=null;delete sessionStorage.pending}
  $('error').textContent=e.message+(pending?'。結果未確認，請重試同一筆。':'')
  }finally{busy=false;render();refresh()}
 }
