@@ -1,0 +1,37 @@
+name: Publish 603 Cafe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare public files only
+        run: |
+          mkdir -p site/images
+          if [ -f docs/index.html ]; then
+            cp -R docs/. site/
+          else
+            cp index.html admin.html shop.js admin.js common.js config.js menu.json style.css site/
+            cp P??.webp map.webp site/images/
+          fi
+          test -f site/images/map.webp
+          test -f site/admin.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deployment
