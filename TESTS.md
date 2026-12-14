@@ -12,4 +12,10 @@ PostgreSQL 16.2，隔離資料庫。以 Python 3 和 requirements.txt 安裝測�
 
 - 14 項名稱、單價、庫存、三個時間邊界、未設定庫存、非法數量、匿名角色隔離、管理員名單、訂單價由資料庫計算。另執行 smoke.sql，結束後 0 筆訂單。
 - Chromium 390 × 840 和 1280 × 840。驗證前景頁面輪詢更新、15 張圖片載入、跳過、同工作階段不重播與 reduced motion。A5、A4 雙拼草稿已檢查頁面尺寸、字體嵌入及渲染結果。
-- 尚未測試真機 iOS Safari 或 Android、GitHub Actions、正式連線、Supabase Auth、正式 QR 解碼與印刷掃描。模擬登入僅覆蓋介面流程。正式驗收依 DEPLOYMENT.md 進行。
+
+## 正式環境驗收（2026-12-14）
+
+- GitHub Actions 成功部署。Cloud Browser 開啟正式站與後台。Supabase 初始檢查確認七張主表啟用 RLS、14 品、115 份、NT$9,610、0 訂單。
+- 正式資料庫交易內測試訂單、重送、扣庫與回滾通過。限定測試期間由網站送出 P10 一份，私人連結重開顯示正確內容。P11 僅剩 1 份時兩個 API 請求同時下單，1 成功、1 缺貨。成功單重送回傳同一張券。另一瀏覽器畫面同步顯示兩項售完。
+- 程式已驗證正式網址及 QR PNG，並將 A5 與 A4 雙拼 PDF 以 300 dpi 渲染後逐一解碼，共三個 QR 均指向 https://dmrr737.github.io/603-cafe-orders/ 。
+- 未測試真機 iOS Safari 或 Android、紙本掃描。獨立 headless Chromium 連線因憑證問題停止，正式站改由 Cloud Browser 和標準 HTTPS 用戶端測試。管理員登入測試須另以正式管理帳號完成。

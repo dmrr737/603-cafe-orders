@@ -1,3 +1,7 @@
+[正式網站](https://dmrr737.github.io/603-cafe-orders/) ｜ [管理後台](https://dmrr737.github.io/603-cafe-orders/admin.html)
+
+[單張 A5](A5.pdf) ｜ [雙拼 A4](A4-double.pdf) ｜ [傳單預覽](preview.png) ｜ [QR Code](603-QR.png)
+
 完整原始碼請下載 603-cafe.zip。GitHub 網頁版檔案與網站部署方式見 DEPLOYMENT.md。
 
 # 603 Café ｜ 中崙國小六年三班
@@ -9,7 +13,7 @@
 - docs 是 GitHub Pages 網站，用原生 ES modules、CSS 和原創 SVG。首頁為 index.html，後台為 admin.html。以 HTTP 開啟，直接雙擊不支援模組。本版本已連至正式庫，切勿以真實網站下測試訂單。
 - supabase/001.sql 建立獨立 cafe schema、14 項商品、8 個時段、管理員名單與 4 個 RPC。正式價格和數量由 PostgreSQL 決定。前端只有公開連線資訊。RLS 預設拒絕，僅透過固定 search_path 的函式存取。
 - scripts/assets.py 接受原套件解壓目錄。圖片取自套件中的 14 張商品裁圖與 1 張校園圖，校正方向、微調亮度、轉 WebP。細長或合照使用方框完整顯示。部分蛋糕原圖約 225 像素，無法恢復原攝影檔細節。
-- print 僅有草稿，實際網站驗證後才執行 scripts/flyer.py 加正式網址輸出印刷品。
+- print 內 A5.pdf、A4-double.pdf、preview.png、603-QR.png 為正式檔案。使用實際尺寸列印。
 
 ## 營運手冊
 
