@@ -3964,6 +3964,7 @@ function render(){
 function draw(){
  $('phase').textContent=state.phase+(state.phase==='預購'||state.phase==='即時點餐'?state.slots.length?'開放中　／　現場付款':'・取餐時段已滿':'・目前不接單')
  $('notice').textContent=state.announcement||''
+ $('pickupCart').hidden=state.phase==='即時點餐'
  let old=$('slots').value
  $('slots').innerHTML='<option value="">請選擇時間</option>'+state.slots.map(t=>`<option value="${t}">${slot(t)}</option>`).join('')
  if(state.slots.includes(old))$('slots').value=old
@@ -3988,13 +3989,14 @@ async function refresh(){
  if(document.hidden&&state.items.length)return
  let s=++seq,d
  try{d=await api('catalog')}catch(e){d={phase:'連線中斷',announcement:e.message,items:state.items.length?state.items:await fetch('menu.json').then(r=>r.json()),slots:[]}}
+ if(d.phase==='預購')d.slots=d.slots.filter(t=>t<='10:20')
  if(s!==seq||JSON.stringify(d)===last)return
  state=d;last=JSON.stringify(d);draw()
 }
 function show(o){
  if(!$('ticket').open)$('ticket').showModal()
  $('copy').textContent='複製私人取餐連結'
- $('paper').innerHTML=o?`<small>603 Café　／　電子取餐券</small><h2>№ ${o.order_number}</h2>12/19　${slot(o.pickup_slot)}<br>北棟四樓 603 教室<hr>${lines(o)}<hr><h3>NT$${o.total_amount}</h3>${o.order_status}・${o.payment_status}　現場付款<p>請截圖保存，勿公開私人連結。</p>`:'查無取餐券，請檢查私人連結'
+ $('paper').innerHTML=o?`<small>603 Café　／　電子取餐券</small><h2>№ ${o.order_number}</h2>12/19　${slot(o.pickup_slot)}<br>北棟四樓 603 教室<hr>${lines(o)}<hr><h3>NT$${o.total_amount}</h3>${o.order_status}・${o.payment_status}　現場付款${o.order_type==='預購'?document.querySelector('#menu .pickup').outerHTML:''}<p>請截圖保存，勿公開私人連結。</p>`:'查無取餐券，請檢查私人連結'
  $('copy').hidden=!o
 }
 async function lookup(){
