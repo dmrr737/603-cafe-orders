@@ -3915,7 +3915,21 @@ function playCampus(){
  window.addEventListener('hashchange',end)
  window.addEventListener('pagehide',end)
  timer=setTimeout(end,23000)
- try{stop=Campus603.start(scene,end)}catch{end();replay.hidden=true}
+ try{stop=Campus603.start(scene,end)}catch{
+  const film=document.createElement('video')
+  film.muted=true
+  film.playsInline=true
+  film.style.cssText='display:block;width:100%;height:100%;object-fit:contain'
+  film.onended=end
+  film.onerror=end
+  film.onplaying=()=>{clearTimeout(timer);timer=setTimeout(end,28000)}
+  film.src='campus603.mp4'
+  scene.replaceChildren(film)
+  stop=()=>{film.onended=film.onplaying=film.onerror=null;film.pause();film.removeAttribute('src');film.load()}
+  clearTimeout(timer)
+  timer=setTimeout(end,6500)
+  film.play().catch(()=>{if(film.isConnected){film.controls=true;clearTimeout(timer);timer=setTimeout(end,15000)}})
+ }
 }
 const replay=document.createElement('button')
 replay.textContent='▶ 觀看校園開場'
